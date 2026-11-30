@@ -54,7 +54,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .stage{position:relative;display:grid;place-items:center;min-height:360px}
 .stage svg{width:min(100%,420px);height:auto;overflow:visible}
 .lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%;transform-box:fill-box}
-.opened .lid{transform:translate(60px,-150px) rotate(24deg)}
+.opened .lid{transform:translate(130px,-60px) rotate(22deg)}
+#gstage{margin-top:24px}
+.box:focus{outline:none}.box:focus-visible{outline:3px solid var(--gold)}
 .coal{transition:transform .8s .35s cubic-bezier(.2,1.5,.5,1),opacity .3s .35s;transform:translateY(80px) scale(.6);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 .opened .coal{transform:translateY(-70px) scale(1);opacity:1}
 .box{cursor:pointer}
