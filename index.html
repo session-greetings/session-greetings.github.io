@@ -69,6 +69,12 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .hidden{display:none!important}
 .tap{font-weight:800;color:var(--gold);font-size:18px;margin-top:4px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
+.send{margin-top:18px;display:grid;gap:12px}
+.sendrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:420px){.sendrow{grid-template-columns:minmax(0,1fr)}}
+.sendrow .btn{min-width:130px;text-decoration:none}
+.warn{font-size:13px;color:var(--soft);background:light-dark(#fdf3d8,#2a2716);border-radius:10px;padding:10px 12px}
+.warn b{color:var(--ink)}
 footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
 @media(prefers-reduced-motion:reduce){.lid,.coal{transition:none}.tap{animation:none}}
 </style>
@@ -112,6 +118,19 @@ footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
         <div class="row">
           <button class="btn gold" type="button" id="copy">Copy link</button>
           <button class="btn ghost" type="button" id="peek">Preview what they'll see</button>
+        </div>
+        <div class="send">
+          <h3 style="margin:8px 0 0;font-size:18px">Or send it straight from here</h3>
+          <div class="sendrow">
+            <div><label for="em">Their email <span class="hint">(optional)</span></label><input id="em" type="email" inputmode="email" autocomplete="off" placeholder="naughty@example.com"></div>
+            <a class="btn" id="emailBtn" href="#">Email it</a>
+          </div>
+          <div class="sendrow">
+            <div><label for="ph">Their phone number <span class="hint">(optional)</span></label><input id="ph" type="tel" inputmode="tel" autocomplete="off" placeholder="555-123-4567"></div>
+            <a class="btn" id="textBtn" href="#">Text it</a>
+          </div>
+          <button class="btn ghost hidden" type="button" id="shareBtn">More ways to share…</button>
+          <p class="warn"><b>Heads up:</b> these buttons open your own email or messaging app, so the message is sent from your address or number. To stay anonymous, send from an account they don't know, or just copy the link and pass it along another way.</p>
         </div>
       </div>
     </form>
@@ -235,6 +254,19 @@ $("copy").addEventListener("click",async()=>{
   setTimeout(()=>b.textContent="Copy link",2200);
 });
 $("peek").addEventListener("click",()=>show(dec(code)));
+const SUBJ = "A special delivery from the North Pole";
+const body = ()=> "Ho ho ho! Someone thinks you've been naughty this year, so Santa's elves left you a gift. Open it here: " + $("link").textContent;
+function updateSend(){
+  const em = $("em").value.trim(), ph = $("ph").value.replace(/[^\d+]/g,"");
+  $("emailBtn").href = "mailto:" + encodeURIComponent(em).replace(/%40/g,"@") + "?subject=" + encodeURIComponent(SUBJ) + "&body=" + encodeURIComponent(body());
+  $("textBtn").href = "sms:" + ph + "?&body=" + encodeURIComponent(body());
+}
+["em","ph"].forEach(i=>$(i).addEventListener("input",updateSend));
+$("form").addEventListener("submit",()=>setTimeout(updateSend,0));
+if (navigator.share) {
+  $("shareBtn").classList.remove("hidden");
+  $("shareBtn").addEventListener("click",()=>{ navigator.share({title:SUBJ,text:body()}).catch(()=>{}); });
+}
 
 // recipient view
 const LVTXT = {1:"Mildly naughty",2:"Very naughty",3:"Legendary naughty"};
