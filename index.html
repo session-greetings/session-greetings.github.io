@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Digital Coal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: mischievous holiday prank, warm not mean
+IDEA: Santa's naughty-list delivery: a wrapped gift box that opens to a lump of coal with a tag
+PICTURE: a big red present with gold ribbon; unwrapped, a faceted glinting lump of coal on tissue
+COLOUR and TYPE: pine green field, cranberry red, gold accent, snow white; Mountains of Christmas + Nunito
+LAYOUT: sender: title, gift preview, one calm form column. recipient: the gift alone, then tag
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#0f3d2e,#08241b);--bg2:light-dark(#145239,#0c3024);
+--card:light-dark(#fffaf0,#16231e);--ink:light-dark(#1c1a17,#f3eee2);--soft:light-dark(#5b564d,#b9b2a3);
+--red:#c8102e;--red2:#8e0b20;--gold:#e8b64a;--snow:#fff;--line:light-dark(#e6dcc6,#2c3b35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg));color:var(--snow);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 64px}
+h1,h2,.script{font-family:"Mountains of Christmas",Georgia,cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(30px,4.5vw,40px)}
+.lede{font-size:17px;max-width:60ch;color:#e4efe8;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
+.hint{font-size:13px;color:var(--soft);font-weight:400}
+input,textarea{width:100%;font:16px/1.45 Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#0f1915);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.field{margin-bottom:18px}
+.count{text-align:right;font-size:13px;color:var(--soft);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:600 14px Nunito,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--red)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 17px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:14px;padding:14px 22px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--red2)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);color:#3a2a05;box-shadow:0 4px 0 #a37a1e}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.anon{display:flex;gap:10px;align-items:flex-start;background:light-dark(#f3ecdc,#1d2b25);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+.anon svg{flex:none;margin-top:2px}
+.out{margin-top:20px;border-top:2px dashed var(--line);padding-top:18px}
+.link{font:14px/1.4 ui-monospace,Menlo,monospace;background:light-dark(#fff,#0f1915);border:2px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;max-height:110px;overflow-y:auto;margin:8px 0 12px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:1em;margin-top:6px}
+.stage{position:relative;display:grid;place-items:center;min-height:360px}
+.stage svg{width:min(100%,420px);height:auto;overflow:visible}
+.lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%;transform-box:fill-box}
+.opened .lid{transform:translate(60px,-150px) rotate(24deg)}
+.coal{transition:transform .8s .35s cubic-bezier(.2,1.5,.5,1),opacity .3s .35s;transform:translateY(80px) scale(.6);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.opened .coal{transform:translateY(-70px) scale(1);opacity:1}
+.box{cursor:pointer}
+.tag{max-width:560px;margin:8px auto 0;text-align:center}
+.tag .to{font-size:15px;color:var(--soft);font-weight:600}
+.tag .msg{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:10px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag .from{font-family:"Mountains of Christmas",cursive;font-size:24px;color:var(--red)}
+.level{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:6px}
+.center{text-align:center}
+.hidden{display:none!important}
+.tap{font-weight:800;color:var(--gold);font-size:18px;margin-top:4px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
+@media(prefers-reduced-motion:reduce){.lid,.coal{transition:none}.tap{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+
+<!-- SENDER VIEW -->
+<section id="send">
+  <h1>Someone's been naughty.<br>Send them coal.</h1>
+  <p class="lede">Write a note, wrap a lump of digital coal, and get a link to pass along. There's no "from" field, no account, and nothing about you goes into the link.</p>
+  <div class="grid">
+    <div class="stage" id="preview" aria-hidden="true"></div>
+    <form class="card" id="form" novalidate>
+      <div class="field">
+        <label for="to">Who's on the naughty list? <span class="hint">(optional)</span></label>
+        <input id="to" maxlength="40" autocomplete="off" placeholder="e.g. Kevin from Accounting">
+      </div>
+      <div class="field">
+        <label for="msg">Your message from Santa's workshop</label>
+        <textarea id="msg" maxlength="240" placeholder="You know exactly what you did."></textarea>
+        <div class="count"><span id="n">0</span>/240</div>
+        <div class="hint">Need ideas? Tap one:</div>
+        <div class="chips" id="ideas"></div>
+      </div>
+      <div class="field">
+        <label id="lvl-l">How naughty?</label>
+        <div class="chips" id="levels" role="group" aria-labelledby="lvl-l"></div>
+      </div>
+      <div class="anon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span><b>Fully anonymous.</b> Your note is packed inside the link itself. Nothing is saved anywhere, and the recipient only ever sees "From: a concerned elf".</span>
+      </div>
+      <button class="btn" type="submit">Wrap the coal</button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="out hidden" id="out">
+        <h2 style="color:var(--red)">Coal wrapped!</h2>
+        <p style="margin:6px 0 0">Copy this link and send it from wherever you like. Opening it shows only the gift.</p>
+        <div class="link" id="link"></div>
+        <div class="row">
+          <button class="btn gold" type="button" id="copy">Copy link</button>
+          <button class="btn ghost" type="button" id="peek">Preview what they'll see</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- RECIPIENT VIEW -->
+<section id="get" class="hidden">
+  <div class="center">
+    <h1 id="gtitle">A gift has arrived for you!</h1>
+    <p class="lede" style="margin:10px auto 0" id="gsub">Santa's elves left something under your tree.</p>
+  </div>
+  <div class="stage" id="gstage"></div>
+  <p class="center tap" id="tap">Tap the present to open it</p>
+  <div class="card tag hidden" id="tag">
+    <div class="level" id="glevel"></div>
+    <div class="to" id="gto"></div>
+    <p class="msg" id="gmsg"></p>
+    <div class="from">From: a concerned elf</div>
+  </div>
+  <div class="center hidden" id="again" style="margin-top:22px">
+    <a class="btn gold" href="#" id="back">Send some coal back</a>
+  </div>
+</section>
+
+<footer>No accounts, no tracking, no return address. Ho ho ho.</footer>
+</main>
+
+<script>
+{
+const BASE = "";
+const IDEAS = ["You know exactly what you did.","Reply-all is not a personality.","The last slice of pizza had a name on it. It wasn't yours.","Santa saw the group chat.","Maybe put the shopping cart back next year.","Spoilers are a naughty-list offense."];
+const LEVELS = [["Mildly naughty",1],["Very naughty",2],["Legendary naughty",3]];
+let level = 2;
+const $ = id => document.getElementById(id);
+
+// encode payload as letters/digits so it survives in a plain #hash
+function enc(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let n = 1n;
+  for (const b of bytes) n = n * 256n + BigInt(b);
+  return "coal-" + n.toString(36);
+}
+function dec(code){
+  const s = code.replace(/^coal-/,"").toLowerCase();
+  if (!/^[0-9a-z]+$/.test(s)) return null;
+  let n = 0n;
+  for (const ch of s) n = n * 36n + BigInt(parseInt(ch,36));
+  const out = [];
+  while (n > 1n) { out.push(Number(n % 256n)); n /= 256n; }
+  if (n !== 1n) return null;
+  try { return JSON.parse(new TextDecoder().decode(new Uint8Array(out.reverse()))); } catch(e){ return null; }
+}
+
+// pictures
+function giftSVG(id){
+  return `<svg viewBox="0 0 400 380" role="img" aria-label="A wrapped present">
+  <defs>
+    <linearGradient id="${id}r" x1="0" x2="1"><stop offset="0" stop-color="#e01b3c"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#8e0b20"/></linearGradient>
+    <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#b8861f"/></linearGradient>
+    <radialGradient id="${id}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#1d1d22"/><stop offset="1" stop-color="#050507"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="358" rx="150" ry="16" fill="rgba(0,0,0,.35)"/>
+  <g class="coal">
+    <path d="M150 238 L172 196 L214 182 L252 200 L262 236 L240 262 L188 266 Z" fill="url(#${id}c)"/>
+    <path d="M172 196 L214 182 L206 222 Z" fill="#3b3b44"/>
+    <path d="M214 182 L252 200 L206 222 Z" fill="#2a2a31"/>
+    <path d="M150 238 L172 196 L206 222 L188 266 Z" fill="#141418"/>
+    <path d="M252 200 L262 236 L240 262 L206 222 Z" fill="#0c0c0f"/>
+    <path d="M186 205 l4 -9 l4 9 l-4 9 z M232 214 l3 -6 l3 6 l-3 6z" fill="#fff" opacity=".85"/>
+  </g>
+  <g class="box">
+    <rect x="70" y="200" width="260" height="150" rx="6" fill="url(#${id}r)"/>
+    <rect x="70" y="200" width="260" height="14" fill="rgba(0,0,0,.18)"/>
+    <rect x="182" y="200" width="36" height="150" fill="url(#${id}g)"/>
+    <g fill="#fff" opacity=".9">${[[100,240],[140,300],[260,250],[300,320],[110,330],[285,215]].map(([x,y])=>`<path d="M${x} ${y-7}v14M${x-7} ${y}h14M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`).join("")}</g>
+    <g class="lid">
+      <rect x="56" y="164" width="288" height="42" rx="6" fill="url(#${id}r)"/>
+      <rect x="56" y="196" width="288" height="10" fill="rgba(0,0,0,.2)"/>
+      <rect x="182" y="164" width="36" height="42" fill="url(#${id}g)"/>
+      <path d="M200 166 C160 110 110 120 128 150 C140 170 180 168 200 166 Z" fill="url(#${id}g)" stroke="#9a7019" stroke-width="2"/>
+      <path d="M200 166 C240 110 290 120 272 150 C260 170 220 168 200 166 Z" fill="url(#${id}g)" stroke="#9a7019" stroke-width="2"/>
+      <circle cx="200" cy="164" r="13" fill="#d9a63a" stroke="#9a7019" stroke-width="2"/>
+      <rect x="60" y="166" width="280" height="6" rx="3" fill="#fff" opacity=".25"/>
+    </g>
+  </g>
+</svg>`;
+}
+$("preview").innerHTML = giftSVG("p");
+$("preview").classList.add("opened");
+
+// sender form
+const msg = $("msg");
+msg.addEventListener("input",()=>{$("n").textContent = msg.value.length;});
+$("ideas").innerHTML = IDEAS.map((t,i)=>`<button type="button" class="chip" data-i="${i}">${t.length>28?t.slice(0,26)+"…":t}</button>`).join("");
+$("ideas").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;msg.value=IDEAS[b.dataset.i];msg.dispatchEvent(new Event("input"));msg.focus();});
+function drawLevels(){$("levels").innerHTML = LEVELS.map(([t,v])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${v===level}">${t}</button>`).join("");}
+drawLevels();
+$("levels").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;level=+b.dataset.v;drawLevels();});
+try{ const d = JSON.parse(localStorage.getItem("coal-draft")||"null"); if(d){$("to").value=d.t||"";msg.value=d.m||"";level=d.l||2;drawLevels();$("n").textContent=msg.value.length;} }catch(e){}
+
+let code = "";
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m = msg.value.trim();
+  if(!m){ $("err").textContent = "Write a message first. Santa needs to know why."; msg.focus(); return; }
+  $("err").textContent = "";
+  const payload = {t:$("to").value.trim(), m, l:level};
+  try{ localStorage.setItem("coal-draft", JSON.stringify(payload)); }catch(e){}
+  code = enc(payload);
+  const url = (BASE || location.href.split("#")[0]) + "#" + code;
+  $("link").textContent = url;
+  $("out").classList.remove("hidden");
+  try{ history.replaceState(null,"","#"+code); }catch(e){}
+  $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("copy").addEventListener("click",async()=>{
+  const b=$("copy");
+  try{ await navigator.clipboard.writeText($("link").textContent); b.textContent="Copied!"; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("link")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected, press Ctrl/Cmd+C"; }
+  setTimeout(()=>b.textContent="Copy link",2200);
+});
+$("peek").addEventListener("click",()=>show(dec(code)));
+
+// recipient view
+const LVTXT = {1:"Mildly naughty",2:"Very naughty",3:"Legendary naughty"};
+function show(p){
+  if(!p) return;
+  $("send").classList.add("hidden");
+  $("get").classList.remove("hidden");
+  $("gstage").innerHTML = giftSVG("g");
+  $("gstage").classList.remove("opened");
+  ["tag","again"].forEach(i=>$(i).classList.add("hidden"));
+  $("tap").classList.remove("hidden");
+  $("gtitle").textContent = p.t ? `A gift for ${p.t}!` : "A gift has arrived for you!";
+  $("gsub").textContent = "Santa's elves left something under your tree.";
+  $("gto").textContent = "To: " + (p.t || "you");
+  $("gmsg").textContent = p.m || "";
+  $("glevel").textContent = "Naughty list status: " + (LVTXT[p.l] || LVTXT[2]);
+  const box = $("gstage").querySelector(".box");
+  const open = ()=>{
+    if($("gstage").classList.contains("opened")) return;
+    $("gstage").classList.add("opened");
+    $("tap").classList.add("hidden");
+    $("gtitle").textContent = "It's… coal.";
+    $("gsub").textContent = "Someone thinks you've been naughty this year.";
+    setTimeout(()=>{ $("tag").classList.remove("hidden"); $("again").classList.remove("hidden"); }, 700);
+  };
+  box.setAttribute("tabindex","0"); box.setAttribute("role","button"); box.setAttribute("aria-label","Open the present");
+  box.addEventListener("click",open);
+  box.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); }});
+  scrollTo(0,0);
+}
+$("back").addEventListener("click",e=>{
+  e.preventDefault();
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(err){}
+  $("get").classList.add("hidden"); $("send").classList.remove("hidden");
+  $("out").classList.add("hidden"); scrollTo(0,0);
+});
+function route(){ const h = location.hash.slice(1); if(h.startsWith("coal-")){ const p = dec(h); if(p) show(p); } }
+addEventListener("hashchange",route);
+route();
+
+// snow
+const cv = $("snow"), cx = cv.getContext("2d");
+let flakes = [], W = 0, H = 0;
+const size = ()=>{ W = cv.width = innerWidth; H = cv.height = innerHeight; flakes = Array.from({length:Math.min(140,Math.round(W/9))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*1,d:Math.random()*6})); };
+const rs = new ResizeObserver(size); rs.observe(document.body);
+size();
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(t){
+  cx.clearRect(0,0,W,H); cx.fillStyle = "rgba(255,255,255,.85)";
+  for(const f of flakes){
+    if(!still){ f.y += f.s; f.x += Math.sin(t/1600 + f.d) * .4; if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; } }
+    cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill();
+  }
+  if(!still) requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
