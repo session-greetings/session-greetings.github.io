@@ -28,6 +28,7 @@ h1{font-size:clamp(38px,6vw,56px)}
 h2{font-size:clamp(30px,4.5vw,40px)}
 .lede{font-size:17px;max-width:60ch;color:#e4efe8;margin:10px 0 0}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+@media(min-width:761px){#preview{position:sticky;top:24px;align-self:start}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
 label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
@@ -78,6 +79,41 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .opened .lv3{animation:shake .45s 3.2s both}
 @keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
 .box{cursor:pointer}
+.snowman{transform:translateY(170px);transition:transform .9s .3s cubic-bezier(.2,1.3,.5,1)}
+.opened .snowman{transform:translateY(-28px)}
+.opened .nice .lid{transform:translate(-260px,60px) rotate(-75deg)}
+.sbody{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.armL,.armR{transform-box:fill-box;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.armL{transform-origin:100% 100%}.armR{transform-origin:0 100%}
+.opened .armL{animation:waveL .9s 1.3s ease-in-out infinite alternate}
+.opened .armR{animation:waveR .9s 1.3s ease-in-out infinite alternate}
+@keyframes waveL{to{transform:rotate(-12deg)}}@keyframes waveR{to{transform:rotate(12deg)}}
+.hugarms{opacity:0;transition:opacity .2s}.hugging .hugarms{opacity:1}.hugging .armL,.hugging .armR{animation:none;opacity:0}
+.hugging .sbody{transform:scale(1.14)}
+.lv6.hugging .sbody{transform:none}
+.bubble{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:0 100%;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.opened .bubble{opacity:1;transform:none;transition-delay:1.2s}
+.hugging .bubble{opacity:0;transition-delay:0s}
+.heart{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.hugging .heart{animation:heart 1.6s var(--d) ease-out both}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-150px) scale(1.3)}}
+.extra{opacity:0;transition:opacity .5s 1.3s}.opened .extra{opacity:1}
+.steam{animation:steam 2.2s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.star{transform-box:fill-box;transform-origin:50% 50%;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.15) rotate(12deg)}}
+.conf{opacity:0}
+.opened .conf{animation:conf 2.8s var(--d) linear 3 both}
+@keyframes conf{0%{opacity:1;transform:translate(0,-60px) rotate(0)}100%{opacity:1;transform:translate(var(--x),440px) rotate(540deg)}}
+.fist{transform-box:fill-box;transform-origin:50% 50%}
+.hugging .front .fist{animation:dap 1.1s ease-in-out both}
+.front{opacity:0;transition:transform .9s .3s cubic-bezier(.2,1.3,.5,1),opacity .1s 1.05s}.opened .front{opacity:1}
+@keyframes dap{0%{transform:none}40%,58%{transform:translate(-100px,95px) scale(3)}100%{transform:none}}
+.burst{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.hugging .burst{animation:burst .7s .42s ease-out both}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.6)}}
+.lvgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.lvgroup .hint{width:56px;font-weight:700}
 .tag{max-width:560px;margin:8px auto 0;text-align:center}
 .tag .to{font-size:15px;color:var(--soft);font-weight:600}
 .tag .msg{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:10px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -94,7 +130,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .warn{font-size:13px;color:var(--soft);background:light-dark(#fdf3d8,#2a2716);border-radius:10px;padding:10px 12px}
 .warn b{color:var(--ink)}
 footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
-@media(prefers-reduced-motion:reduce){.lid,.coal{transition:none}.tap{animation:none}.opened .elfpop{animation:none;transform:none}.opened .flip,.opened .tarm,.opened .held,.opened .lv3{animation:none}.opened .proj{animation:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){.lid,.coal{transition:none}.tap{animation:none}.opened .elfpop{animation:none;transform:none}.opened .flip,.opened .tarm,.opened .held,.opened .lv3{animation:none}.opened .proj{animation:none;opacity:0}.snowman,.armL,.armR,.sbody,.bubble,.extra{transition:none}.opened .armL,.opened .armR,.steam,.star,.hugging .heart,.hugging .fist,.hugging .burst{animation:none}.opened .conf{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -104,7 +140,7 @@ footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
 <!-- SENDER VIEW -->
 <section id="send">
   <h1>Someone's been naughty.<br>Send them coal.</h1>
-  <p class="lede">Write a note, wrap a lump of digital coal, and get a link to pass along. There's no "from" field, no account, and nothing about you goes into the link.</p>
+  <p class="lede">Write a note, wrap a lump of digital coal (or a hug, if they've been good), and get a link to pass along. There's no "from" field, no account, and nothing about you goes into the link.</p>
   <div class="grid">
     <div class="stage" id="preview" aria-hidden="true"></div>
     <form class="card" id="form" novalidate>
@@ -120,14 +156,14 @@ footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
         <div class="chips" id="ideas"></div>
       </div>
       <div class="field">
-        <label id="lvl-l">How naughty?</label>
+        <label id="lvl-l">Naughty or nice?</label>
         <div class="chips" id="levels" role="group" aria-labelledby="lvl-l"></div>
       </div>
       <div class="anon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span><b>Fully anonymous.</b> Your note is packed inside the link itself. Nothing is saved anywhere, and the recipient only ever sees "From: a concerned elf".</span>
+        <span><b>Fully anonymous.</b> Your note is packed inside the link itself. Nothing is saved anywhere, and the recipient only ever sees "From: a concerned elf" (or "a friendly elf" for nice gifts).</span>
       </div>
-      <button class="btn" type="submit">Wrap the coal</button>
+      <button class="btn" type="submit" id="wrapBtn">Wrap the coal</button>
       <div class="err" id="err" role="alert"></div>
       <div class="out hidden" id="out">
         <h2 style="color:var(--red)">Coal wrapped!</h2>
@@ -163,11 +199,12 @@ footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
   </div>
   <div class="stage" id="gstage"></div>
   <p class="center tap" id="tap">Tap the present to open it</p>
+  <div class="center hidden" id="hugrow" style="margin:-6px 0 18px"><button class="btn" type="button" id="hugBtn">Hug him back</button></div>
   <div class="card tag hidden" id="tag">
     <div class="level" id="glevel"></div>
     <div class="to" id="gto"></div>
     <p class="msg" id="gmsg"></p>
-    <div class="from">From: a concerned elf</div>
+    <div class="from" id="gfrom">From: a concerned elf</div>
   </div>
   <div class="center hidden" id="again" style="margin-top:22px">
     <a class="btn gold" href="#" id="back">Send some coal back</a>
@@ -180,8 +217,9 @@ footer{margin-top:40px;font-size:13px;color:#b9d1c4;text-align:center}
 <script>
 {
 const BASE = "";
-const IDEAS = ["You know exactly what you did.","Reply-all is not a personality.","The last slice of pizza had a name on it. It wasn't yours.","Santa saw the group chat.","Maybe put the shopping cart back next year.","Spoilers are a naughty-list offense."];
+const IDEAS = ["You know exactly what you did.","You made this year better. Thank you.","Nicest person I know. Don't let it go to your head.","Reply-all is not a personality.","The last slice of pizza had a name on it. It wasn't yours.","Santa saw the group chat.","Maybe put the shopping cart back next year.","Spoilers are a naughty-list offense."];
 const LEVELS = [["Mildly naughty",1],["Very naughty",2],["Legendary naughty",3]];
+const NICE = [["Sweet as cookies",4],["Warm as cocoa",5],["Santa's favorite",6]];
 let level = 2;
 const $ = id => document.getElementById(id);
 
@@ -239,15 +277,77 @@ function elf(id,x,d,dx){
   </g></g>
   <g transform="translate(${x-38} 105)"><g class="proj" style="--d:${d}s;--dx:${dx}px;--dy:150px">${lump(id)}</g></g>`;
 }
+function snowman(id,lvl){
+  const white = `fill="url(#${id}s)" stroke="#c9d6e3" stroke-width="2"`;
+  const twig = 'stroke="#5a3b22" stroke-width="5" stroke-linecap="round" fill="none"';
+  const bubble = {4:"Hug?",5:"Cocoa and a hug?"}[lvl];
+  const bw = bubble.length*8.6 + 28;
+  const hearts = [[-30,0,-60],[10,.1,-10],[40,.2,50],[-10,.3,-30],[25,.45,30],[-40,.55,-70],[5,.7,10],[35,.8,70]]
+    .map(([dx,d,x])=>`<g transform="translate(${200+dx} 175)"><path class="heart" style="--d:${d}s;--x:${x}px" d="M0 4 C0 -3 -10 -3 -10 4 C-10 10 0 14 0 18 C0 14 10 10 10 4 C10 -3 0 -3 0 4Z" fill="#e0245e"/></g>`).join("");
+  const mug = lvl===5 ? `<g class="extra"><path d="M296 160 q-5 -8 0 -16 q5 -8 0 -16" stroke="#fff" stroke-width="3" fill="none" class="steam" opacity=".8"/><path d="M308 162 q-5 -8 0 -16 q5 -8 0 -16" stroke="#fff" stroke-width="3" fill="none" class="steam" style="animation-delay:.7s" opacity=".8"/><circle cx="324" cy="184" r="9" fill="none" stroke="#fffaf0" stroke-width="5"/><rect x="284" y="166" width="36" height="36" rx="5" fill="#fffaf0"/><rect x="284" y="176" width="36" height="8" fill="#c8102e"/><ellipse cx="302" cy="167" rx="16" ry="3" fill="#6b3a1e"/></g>` : "";
+  return `<g class="snowman"><g class="sbody">
+    <g class="armL"><path d="M168 168 L108 124" ${twig}/><path d="M122 134 L110 112 M114 128 L96 122" ${twig} stroke-width="4"/></g>
+    <g class="armR"><path d="M232 168 L292 124" ${twig}/><path d="M278 134 L290 112 M286 128 L304 122" ${twig} stroke-width="4"/></g>
+    <circle cx="200" cy="252" r="52" ${white}/>
+    <circle cx="200" cy="180" r="40" ${white}/>
+    <circle cx="200" cy="164" r="4" fill="#1c1a17"/><circle cx="200" cy="182" r="4" fill="#1c1a17"/><circle cx="200" cy="200" r="4" fill="#1c1a17"/>
+    <circle cx="200" cy="116" r="30" ${white}/>
+    <path d="M172 136 Q200 152 228 136 L230 146 Q200 162 170 146 Z" fill="#c8102e"/>
+    <path d="M214 146 L222 176 L208 178 L204 150 Z" fill="#c8102e"/><path d="M210 160 h12 M212 168 h11" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="189" cy="108" r="4" fill="#1c1a17"/><circle cx="211" cy="108" r="4" fill="#1c1a17"/>
+    <path d="M200 116 L226 121 L200 123 Z" fill="#f08a24"/>
+    <path d="M186 128 q14 10 28 0" stroke="#1c1a17" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="184" cy="122" r="4" fill="#f4a3b4" opacity=".7"/><circle cx="216" cy="122" r="4" fill="#f4a3b4" opacity=".7"/>
+    <rect x="174" y="88" width="52" height="7" rx="3" fill="#1c1a17"/><rect x="182" y="56" width="36" height="34" rx="3" fill="#1c1a17"/><rect x="182" y="80" width="36" height="6" fill="#c8102e"/>
+    <g class="hugarms"><path d="M164 166 Q178 206 214 202" ${twig}/><path d="M236 166 Q222 210 186 206" ${twig}/><path d="M210 198 l10 -8 M212 204 l12 2 M190 202 l-10 -8 M188 208 l-12 2" ${twig} stroke-width="3.5"/></g>
+  </g></g>
+  ${mug}
+  <g class="bubble"><rect x="236" y="26" width="${bw}" height="38" rx="19" fill="#fffaf0"/><path d="M246 60 L238 76 L260 62 Z" fill="#fffaf0"/><text x="${236+bw/2}" y="51" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#1c1a17">${bubble}</text></g>
+  ${hearts}`;
+}
+function santa(id){
+  const red="#c8102e", glove="#1c1a17", skin="#f2c9a0";
+  const confetti = Array.from({length:28},(_,i)=>{const x=(i*53)%400, c=["#e8b64a","#c8102e","#fff","#2e8b3a"][i%4], d=((i*37)%20)/10, dx=((i%5)-2)*30; return `<rect class="conf" style="--d:${d+1}s;--x:${dx}px" x="${x}" y="0" width="8" height="12" rx="2" fill="${c}"/>`;}).join("");
+  const bw = 10*8.6 + 28;
+  return `<g class="snowman"><g class="sbody">
+    <g class="armL"><path d="M156 182 L114 132" stroke="${red}" stroke-width="18" stroke-linecap="round"/><circle cx="117" cy="136" r="10" fill="#fff"/><circle cx="110" cy="126" r="12" fill="${glove}"/></g>
+    <path d="M148 310 L148 204 Q148 160 200 160 Q252 160 252 204 L252 310 Z" fill="${red}"/>
+    <rect x="193" y="168" width="14" height="142" fill="#fff"/>
+    <rect x="148" y="226" width="104" height="15" fill="${glove}"/><rect x="187" y="222" width="26" height="23" rx="3" fill="none" stroke="#e8b64a" stroke-width="4"/>
+    <circle cx="200" cy="118" r="27" fill="${skin}"/>
+    <path d="M168 112 Q164 172 200 182 Q236 172 232 112 Q216 134 200 132 Q184 134 168 112 Z" fill="#fff" stroke="#dfe5ec" stroke-width="1.5"/>
+    <ellipse cx="190" cy="128" rx="11" ry="6" fill="#fff" stroke="#dfe5ec"/><ellipse cx="210" cy="128" rx="11" ry="6" fill="#fff" stroke="#dfe5ec"/>
+    <path d="M194 138 q6 5 12 0" stroke="#8a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="200" cy="121" r="5.5" fill="#e8967a"/>
+    <path d="M184 104 q6 -4 12 0 M204 104 q6 -4 12 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="190" cy="111" r="3" fill="#1c1a17"/><circle cx="210" cy="111" r="3" fill="#1c1a17"/>
+    <circle cx="181" cy="118" r="4" fill="#f4a3b4" opacity=".7"/><circle cx="219" cy="118" r="4" fill="#f4a3b4" opacity=".7"/>
+    <path d="M173 98 Q186 44 246 58 L230 98 Z" fill="${red}"/>
+    <rect x="168" y="91" width="66" height="13" rx="6.5" fill="#fff"/><circle cx="248" cy="58" r="9" fill="#fff"/>
+    <g><path d="M244 184 L280 168" stroke="${red}" stroke-width="18" stroke-linecap="round"/><circle cx="278" cy="169" r="11" fill="#fff"/>
+</g>
+  </g></g>
+  <g class="bubble"><rect x="236" y="26" width="${bw}" height="38" rx="19" fill="#fffaf0"/><path d="M246 60 L238 76 L260 62 Z" fill="#fffaf0"/><text x="${236+bw/2}" y="51" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#1c1a17">Dap me up!</text></g>
+  ${confetti}`;
+}
+function santaFront(){
+  const glove="#1c1a17";
+  return `  <g class="snowman front"><g class="fist">
+      <rect x="282" y="148" width="40" height="36" rx="13" fill="${glove}"/>
+      <path d="M292 152 v12 M302 151 v13 M312 152 v12" stroke="#3b3b44" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M286 172 q16 6 32 0" stroke="#3b3b44" stroke-width="2.5" fill="none"/></g></g>
+  <g class="burst"><g transform="translate(200 262)">${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M${(Math.cos(a)*68).toFixed(1)} ${(Math.sin(a)*68).toFixed(1)} L${(Math.cos(a)*104).toFixed(1)} ${(Math.sin(a)*104).toFixed(1)}" stroke="#f6d27a" stroke-width="6" stroke-linecap="round"/>`}).join("")}<text y="98" text-anchor="middle" font-family="Mountains of Christmas,cursive" font-weight="700" font-size="40" fill="#fff" stroke="#c8102e" stroke-width="1.5">DAP!</text></g></g>`;
+}
 function giftSVG(id,lvl){
   lvl = lvl || 1;
-  const inner = lvl===3 ? elf(id,112,.5,120) + elf(id,200,.62,40) + elf(id,288,.74,-40)
+  const inner = lvl===6 ? santa(id) : lvl>=4 ? snowman(id,lvl) : lvl===3 ? elf(id,112,.5,120) + elf(id,200,.62,40) + elf(id,288,.74,-40)
     : lvl===2 ? handSVG(id)
     : `<g class="coal"><g transform="translate(200 220)">${lump(id)}</g></g>`;
-  return `<svg viewBox="0 0 400 380" role="img" aria-label="A wrapped present" class="lv${lvl}">
+  return `<svg viewBox="0 0 400 380" role="img" aria-label="A wrapped present" class="lv${lvl}${lvl>=4?' nice':''}">
   <defs>
     <linearGradient id="${id}r" x1="0" x2="1"><stop offset="0" stop-color="#e01b3c"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#8e0b20"/></linearGradient>
     <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#b8861f"/></linearGradient>
+    <radialGradient id="${id}s" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f1"/></radialGradient>
     <radialGradient id="${id}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#1d1d22"/><stop offset="1" stop-color="#050507"/></radialGradient>
   </defs>
   <ellipse cx="200" cy="358" rx="150" ry="16" fill="rgba(0,0,0,.35)"/>
@@ -267,6 +367,7 @@ function giftSVG(id,lvl){
       <rect x="60" y="166" width="280" height="6" rx="3" fill="#fff" opacity=".25"/>
     </g>
   </g>
+  ${lvl===6 ? santaFront() : ""}
 </svg>`;
 }
 function drawPreview(){ const el=$("preview"); el.classList.remove("opened"); el.innerHTML = giftSVG("p", level); void el.offsetWidth; requestAnimationFrame(()=>el.classList.add("opened")); }
@@ -276,13 +377,13 @@ const msg = $("msg");
 msg.addEventListener("input",()=>{$("n").textContent = msg.value.length;});
 $("ideas").innerHTML = IDEAS.map((t,i)=>`<button type="button" class="chip" data-i="${i}">${t.length>28?t.slice(0,26)+"…":t}</button>`).join("");
 $("ideas").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;msg.value=IDEAS[b.dataset.i];msg.dispatchEvent(new Event("input"));msg.focus();});
-function drawLevels(){$("levels").innerHTML = LEVELS.map(([t,v])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${v===level}">${t}</button>`).join("");}
+function drawLevels(){$("wrapBtn").textContent = level>=4 ? "Wrap the gift" : "Wrap the coal";const chip=([t,v])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${v===level}">${t}</button>`;$("levels").innerHTML = `<div class="lvgroup"><span class="hint">Naughty</span>${LEVELS.map(chip).join("")}</div><div class="lvgroup"><span class="hint">Nice</span>${NICE.map(chip).join("")}</div>`;}
 drawLevels();
 $("levels").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;level=+b.dataset.v;drawLevels();drawPreview();});
 try{ const d = JSON.parse(localStorage.getItem("coal-draft")||"null"); if(d){$("to").value=d.t||"";msg.value=d.m||"";level=d.l||2;drawLevels();$("n").textContent=msg.value.length;} }catch(e){}
 drawPreview();
 
-let code = "";
+let code = "", sentLevel = 2;
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
   const m = msg.value.trim();
@@ -290,7 +391,7 @@ $("form").addEventListener("submit",e=>{
   $("err").textContent = "";
   const payload = {t:$("to").value.trim(), m, l:level};
   try{ localStorage.setItem("coal-draft", JSON.stringify(payload)); }catch(e){}
-  code = enc(payload);
+  code = enc(payload); sentLevel = level;
   const url = (BASE || location.href.split("#")[0]) + "#" + code;
   $("link").textContent = url;
   $("out").classList.remove("hidden");
@@ -305,7 +406,7 @@ $("copy").addEventListener("click",async()=>{
 });
 $("peek").addEventListener("click",()=>show(dec(code)));
 const SUBJ = "A special delivery from the North Pole";
-const body = ()=> "Ho ho ho! Someone thinks you've been naughty this year, so Santa's elves left you a gift. Open it here: " + $("link").textContent;
+const body = ()=> "Ho ho ho! Someone thinks you've been " + (sentLevel>=4 ? "nice" : "naughty") + " this year, so Santa's elves left you a gift. Open it here: " + $("link").textContent;
 function updateSend(){
   const em = $("em").value.trim(), ph = $("ph").value.replace(/[^\d+]/g,"");
   $("emailBtn").href = "mailto:" + encodeURIComponent(em).replace(/%40/g,"@") + "?subject=" + encodeURIComponent(SUBJ) + "&body=" + encodeURIComponent(body());
@@ -319,36 +420,49 @@ if (navigator.share) {
 }
 
 // recipient view
-const LVTXT = {1:"Mildly naughty",2:"Very naughty",3:"Legendary naughty"};
+const LVTXT = {1:"Mildly naughty",2:"Very naughty",3:"Legendary naughty",4:"Sweet as cookies",5:"Warm as cocoa",6:"Santa's favorite"};
 function show(p){
   if(!p) return;
   $("send").classList.add("hidden");
   $("get").classList.remove("hidden");
-  const lv = [1,2,3].includes(p.l) ? p.l : 2;
+  const lv = [1,2,3,4,5,6].includes(p.l) ? p.l : 2; const nice = lv>=4;
   $("gstage").innerHTML = giftSVG("g", lv);
   $("gstage").classList.remove("opened");
-  ["tag","again"].forEach(i=>$(i).classList.add("hidden"));
+  ["tag","again","hugrow"].forEach(i=>$(i).classList.add("hidden"));
   $("tap").classList.remove("hidden");
   $("gtitle").textContent = p.t ? `A gift for ${p.t}!` : "A gift has arrived for you!";
   $("gsub").textContent = "Santa's elves left something under your tree.";
   $("gto").textContent = "To: " + (p.t || "you");
   $("gmsg").textContent = p.m || "";
-  $("glevel").textContent = "Naughty list status: " + (LVTXT[p.l] || LVTXT[2]);
+  $("glevel").textContent = (nice ? "Nice list status: " : "Naughty list status: ") + LVTXT[lv];
+  $("glevel").style.background = nice ? "#2e8b3a" : "";
+  $("gfrom").textContent = nice ? "From: a friendly elf" : "From: a concerned elf";
+  $("back").textContent = lv===6 ? "Pass it along" : nice ? "Pass the hug along" : "Send some coal back";
+  $("hugBtn").textContent = lv===6 ? "Dap him up" : "Hug him back";
   const box = $("gstage").querySelector(".box");
   const open = ()=>{
     if($("gstage").classList.contains("opened")) return;
     $("gstage").classList.add("opened");
     $("tap").classList.add("hidden");
-    const T = {1:["It's… coal.","Someone thinks you've been naughty this year."],2:["It's coal. And it's rude.","Someone thinks you've been very naughty this year."],3:["The elves have a message for you.","Legendary naughtiness calls for a personal delivery."]}[lv];
+    const T = {1:["It's… coal.","Someone thinks you've been naughty this year."],2:["It's coal. And it's rude.","Someone thinks you've been very naughty this year."],3:["The elves have a message for you.","Legendary naughtiness calls for a personal delivery."],4:["You've been nice!","Someone thinks you deserve a hug."],5:["You've been really nice!","Someone thinks you deserve a hug and some cocoa."],6:["Santa came in person!","You're his favorite. Someone thinks you're the nicest person they know."]}[lv];
     $("gtitle").textContent = T[0];
     $("gsub").textContent = T[1];
-    setTimeout(()=>{ $("tag").classList.remove("hidden"); $("again").classList.remove("hidden"); }, {1:700,2:1200,3:3700}[lv]);
+    setTimeout(()=>{ $("tag").classList.remove("hidden"); $("again").classList.remove("hidden"); if(nice) $("hugrow").classList.remove("hidden"); }, nice ? 1500 : {1:700,2:1200,3:3700}[lv]);
   };
   box.setAttribute("tabindex","0"); box.setAttribute("role","button"); box.setAttribute("aria-label","Open the present");
   box.addEventListener("click",open);
   box.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); }});
   scrollTo(0,0);
 }
+function hug(){
+  const svg = $("gstage").querySelector("svg.nice");
+  if(!svg || !$("gstage").classList.contains("opened")) return;
+  svg.classList.remove("hugging"); void svg.getBoundingClientRect(); svg.classList.add("hugging");
+  $("hugBtn").textContent = svg.classList.contains("lv6") ? "Dap him up again" : "Aww. Hug him again";
+  clearTimeout(hug.t); hug.t = setTimeout(()=>svg.classList.remove("hugging"), svg.classList.contains("lv6") ? 1300 : 2600);
+}
+$("hugBtn").addEventListener("click",hug);
+$("gstage").addEventListener("click",e=>{ if(e.target.closest(".snowman")) hug(); });
 $("back").addEventListener("click",e=>{
   e.preventDefault();
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(err){}
